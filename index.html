@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi NewPrimagama</title>
+    <link rel="stylesheet" href="absen.css">
+</head>
+<body>
+  
+    <div id="loginView" class="container">
+        <h1>SISTEM ABSENSI</h1>
+        <h2>NewPrimagama</h2>
+        
+        <div class="form-group">
+            <label>Masukkan Password:</label>
+            <input type="password" id="passwordInput" placeholder="Ketik password di sini...">
+        </div>
+        
+        <button class="btn btn-login" onclick="handleLogin()">MASUK</button>
+    </div>
+
+   
+    <div id="userView" class="container hidden">
+        <h2>FORM ABSENSI</h2>
+        <div class="form-group">
+            <label>Nama Siswa:</label>
+            <input type="text" id="namaSiswa" placeholder="Contoh: Ahmad">
+        </div>
+        <div class="form-group">
+            <label>Kelas:</label>
+            <select id="kelasSiswa">
+                <option value="">Pilih Kelas</option>
+                <option value="1">Kelas 1</option>
+                <option value="2">Kelas 2</option>
+                <option value="3">Kelas 3</option>
+                <option value="4">Kelas 4</option>
+                <option value="5">Kelas 5</option>
+                <option value="6">Kelas 6</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Tingkat:</label>
+            <select id="tingkatSiswa">
+                <option value="SD">SD</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Status Kehadiran:</label>
+            <select id="statusSiswa">
+                <option value="Hadir">Hadir</option>
+                <option value="Sakit">Sakit</option>
+                <option value="Izin">Izin</option>
+            </select>
+        </div>
+        <button class="btn btn-submit" onclick="kirimAbsensi()">KIRIM ABSENSI</button>
+        <button class="btn btn-logout" onclick="logout()">Keluar</button>
+    </div>
+
+    
+    <div id="adminView" class="container hidden">
+        <h2>Dashboard Admin</h2>
+        <div class="status-box">Status: <span style="color:green">● Terhubung Firebase</span></div>
+        
+        <button class="btn btn-export" onclick="exportToExcel()">Download Excel</button>
+        
+        <table id="tabelAbsensi">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                    <th>Tingkat</th>
+                    <th>Status</th>
+                    <th>Waktu</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Data dari Firebase -->
+            </tbody>
+        </table>
+        <button class="btn btn-logout" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <script src="absen-2.js"></script>
+</body>
+</html>
